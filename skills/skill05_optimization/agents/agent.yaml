@@ -1,0 +1,19 @@
+name: hvac-control-optimization-skill
+version: 1.0.0
+description: >
+  Avalia S0..S3 por funcao custo (conforto/energia/overshoot/ciclagem/manutencao/
+  saturacao/ocupacao) e recomenda o melhor estado + bandas/offsets e reason code.
+  Aplica regras de seguranca/conforto. Nao comanda o PLC (so a Skill 06/Orquestrador).
+runtime:
+  type: deterministic
+  entrypoint: "skills.skill05_optimization.skill:OptimizationSkill"
+  method: run
+io:
+  input_model: "skills.skill05_optimization.skill:OtimizacaoInput"
+  output_model: "common.schemas:OtimizacaoOutput"
+  validator: "skills.skill05_optimization.scripts.validate_output:main"
+llm:
+  enabled: false
+safety:
+  can_command_plc: false
+  emits_final_output: false

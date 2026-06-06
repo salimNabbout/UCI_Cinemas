@@ -1,0 +1,24 @@
+name: hvac-fdd-maintenance-skill
+version: 1.0.0
+description: >
+  Executa a matriz FDD (F01-F20), combina evidencias e gera diagnosticos,
+  inferencias, health_score e risco de manutencao. Marca bloqueia_atuacao em
+  falhas eletricas criticas. Nao otimiza, nao comanda o PLC.
+runtime:
+  type: deterministic
+  entrypoint: "skills.skill04_fdd.skill:FDDSkill"
+  method: run
+io:
+  input_model: "skills.skill04_fdd.skill:FDDInput"
+  output_model: "common.schemas:FDDOutput"
+  validator: "skills.skill04_fdd.scripts.validate_output:main"
+llm:
+  enabled: false
+  provider: anthropic
+  model: claude-haiku-4-5-20251001
+  note: >
+    Opcional no futuro: usar LLM apenas para REDIGIR laudos de manutencao em
+    linguagem natural a partir dos diagnosticos ja calculados (nunca para decidir).
+safety:
+  can_command_plc: false
+  emits_final_output: false

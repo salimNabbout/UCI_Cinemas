@@ -1,0 +1,71 @@
+{
+  "sala_id": "SALA_03",
+  "capacidade_sala": 180,
+  "timestamp": { "coluna": "datahora", "formato": "%Y-%m-%d %H:%M:%S" },
+
+  "colunas": {
+    "TRet": "temp_retorno",
+    "TIns": "temp_insuflamento",
+    "TExt": "temp_externa",
+    "UR": "umidade",
+    "SP": "setpoint",
+    "C1_ON": "cond1_status",
+    "C2_ON": "cond2_status",
+    "P_C1": "pot_ativa_c1_w",
+    "P_C2": "pot_ativa_c2_w",
+    "N_pessoas": "contador_publico",
+    "AUTO": "modo_auto",
+    "PERMISSAO_GERAL": "permissao",
+    "ALARME_CRITICO": "alarme"
+  },
+
+  "unidades": {
+    "P_C1": { "escala": 0.001, "offset": 0.0 },
+    "P_C2": { "escala": 0.001, "offset": 0.0 }
+  },
+
+  "booleanos": {
+    "verdadeiro": [1, "1", "true", "TRUE", "on", "ON", "LIGADO", "ligado"]
+  },
+
+  "modbus": {
+    "host": "192.168.0.10", "port": 502, "unit": 1, "word_order": "big",
+    "_comentario": "exemplo; ajustar enderecos reais do FT2J/medidor"
+  },
+  "registros": {
+    "temp_retorno":      { "address": 0,  "tipo": "float32", "escala": 1.0 },
+    "temp_insuflamento": { "address": 2,  "tipo": "float32" },
+    "temp_externa":      { "address": 4,  "tipo": "float32" },
+    "umidade":           { "address": 6,  "tipo": "float32" },
+    "setpoint":          { "address": 8,  "tipo": "float32" },
+    "pot_ativa_c1_w":    { "address": 10, "tipo": "float32" },
+    "pot_ativa_c2_w":    { "address": 12, "tipo": "float32" },
+    "contador_publico":  { "address": 14, "tipo": "uint16" },
+    "cond1_status":      { "address": 0,  "tipo": "coil" },
+    "cond2_status":      { "address": 1,  "tipo": "coil" },
+    "modo_auto":         { "address": 2,  "tipo": "coil" },
+    "permissao":         { "address": 3,  "tipo": "coil" },
+    "alarme":            { "address": 4,  "tipo": "coil" }
+  },
+  "registros_escrita": {
+    "AI_ENABLE":          { "address": 10, "tipo": "coil" },
+    "AI_REC_STATE":       { "address": 20, "tipo": "uint16" },
+    "AI_REASON_CODE":     { "address": 21, "tipo": "uint16" },
+    "AI_BLOCK_REASON":    { "address": 22, "tipo": "uint16" },
+    "AI_VALID_UNTIL_SEC": { "address": 23, "tipo": "uint16" },
+    "AI_CONFIDENCE":      { "address": 24, "tipo": "float32" },
+    "AI_SP_OFFSET":       { "address": 26, "tipo": "float32" },
+    "AI_C2_ENTRY_OFFSET": { "address": 28, "tipo": "float32" },
+    "AI_HEALTH_SCORE":    { "address": 30, "tipo": "uint16" },
+    "AI_HEARTBEAT":       { "address": 31, "tipo": "uint16" }
+  },
+
+  "opcua": { "endpoint": "opc.tcp://192.168.0.10:4840" },
+  "nodes": {
+    "temp_retorno": "ns=2;s=Sala3.TRet",
+    "cond1_status": "ns=2;s=Sala3.C1_ON"
+  },
+  "nodes_escrita": {
+    "AI_REC_STATE": "ns=2;s=Sala3.AI_REC_STATE"
+  }
+}

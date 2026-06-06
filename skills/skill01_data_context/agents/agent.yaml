@@ -1,0 +1,34 @@
+# Configuração de agente da Skill 01 (agnóstica de provedor).
+# Esta Skill é DETERMINÍSTICA (cálculo numérico + validação), portanto roda como
+# função pura em `skill.py`. A configuração abaixo serve para quando a Skill for
+# exposta como ferramenta/agente em um runtime (Claude Agent SDK, OpenAI, etc.).
+
+name: hvac-data-context-skill
+version: 1.0.0
+description: >
+  Valida dados do PLC/medidores, calcula features primárias e identifica o estado
+  operacional (S0..S3). Não prevê, não diagnostica, não otimiza, não comanda o PLC.
+
+# Determinística: não requer LLM. Mantido como referência de contrato.
+runtime:
+  type: deterministic        # deterministic | llm
+  entrypoint: "skills.skill01_data_context.skill:DataContextSkill"
+  method: run
+
+io:
+  input_model: "common.schemas:LeituraBruta"
+  output_model: "common.schemas:ContextoOutput"
+  validator: "skills.skill01_data_context.scripts.validate_output:main"
+
+# Caso futuramente seja necessária inferência por LLM (ex.: explicar anomalias de
+# sensor em linguagem natural), preencher este bloco. Default: não usar LLM.
+llm:
+  enabled: false
+  provider: anthropic
+  model: claude-haiku-4-5-20251001
+  temperature: 0.0
+  max_tokens: 512
+
+safety:
+  can_command_plc: false
+  emits_final_output: false   # apenas o Orquestrador emite saída final ao PLC

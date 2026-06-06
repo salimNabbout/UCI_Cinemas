@@ -1,0 +1,19 @@
+name: cinema-occupancy-estimator-skill
+version: 1.0.0
+description: >
+  Estima a populacao da sala (modelo hibrido: bilheteria + fase + correcao termica
+  + suavizacao temporal) e converte ocupacao em carga termica sensivel/latente.
+  Nao comanda o PLC.
+runtime:
+  type: deterministic
+  entrypoint: "skills.skill02_occupancy.skill:OccupancySkill"
+  method: run
+io:
+  input_model: "skills.skill02_occupancy.skill:OcupacaoInput"
+  output_model: "common.schemas:OcupacaoOutput"
+  validator: "skills.skill02_occupancy.scripts.validate_output:main"
+llm:
+  enabled: false
+safety:
+  can_command_plc: false
+  emits_final_output: false

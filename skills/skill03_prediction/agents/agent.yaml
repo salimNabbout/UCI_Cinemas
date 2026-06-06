@@ -1,0 +1,25 @@
+name: hvac-thermal-energy-prediction-skill
+version: 1.0.0
+description: >
+  Preve comportamento termico/energetico futuro (TRet, potencia, energia, tempo p/ SP,
+  riscos de overshoot/saturacao) para cada estado S0..S3 nos horizontes 5/10/15/30/60
+  min. Simula cenarios; nao comanda o PLC.
+runtime:
+  type: deterministic            # modelo fisico RC; vira 'ml' quando preditor_ml acoplado
+  entrypoint: "skills.skill03_prediction.skill:PredictionSkill"
+  method: run
+io:
+  input_model: "skills.skill03_prediction.skill:PredicaoInput"
+  output_model: "common.schemas:PredicaoOutput"
+  validator: "skills.skill03_prediction.scripts.validate_output:main"
+ml:
+  enabled: false
+  note: >
+    Acoplar modelo treinado via parametro `preditor_ml` (LightGBM/XGBoost/ARX).
+    Validacao walk-forward obrigatoria; sem vazamento de dados futuros.
+  metas:
+    mae_tret_15min_C: 0.5
+    mape_potencia_pct: 10
+safety:
+  can_command_plc: false
+  emits_final_output: false

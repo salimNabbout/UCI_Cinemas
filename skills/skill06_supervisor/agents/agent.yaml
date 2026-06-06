@@ -1,0 +1,24 @@
+name: hvac-supervisor-explanation-skill
+version: 0.2.0
+description: >
+  Consolida resultados, aplica restricoes finais (modo seguro), monta o comando
+  supervisorio AI_* e gera explicacao rastreavel. SAFETY-CRITICAL. Nao escreve no
+  PLC (isso e do Orquestrador).
+runtime:
+  type: deterministic
+  entrypoint: "skills.skill06_supervisor.skill:SupervisorSkill"
+  method: run
+io:
+  input_model: "skills.skill06_supervisor.skill:SupervisaoInput"
+  output_model: "common.schemas:SaidaFinal"
+  validator: "skills.skill06_supervisor.scripts.validate_output:main"
+llm:
+  enabled: false
+  note: >
+    Opcional: usar LLM apenas para REDIGIR a explicacao em linguagem natural a partir
+    da SaidaFinal ja decidida. Nunca para decidir atuacao.
+  provider: anthropic
+  model: claude-haiku-4-5-20251001
+safety:
+  can_command_plc: false
+  emits_final_output: true   # monta o comando, mas a ESCRITA no PLC e do Orquestrador
